@@ -1,0 +1,178 @@
+[
+  {
+    "id": "s1",
+    "level": 1,
+    "title": "Opening hand: identify the starter",
+    "type": "Opening-hand recognition",
+    "position": "Going first \u00b7 empty field \u00b7 no interruption revealed",
+    "hand": [
+      "Snake-Eye Ash",
+      "Forbidden Droplet",
+      "Nibiru the Primal Being",
+      "Droll & Lock Bird",
+      "WANTED: Seeker of the Sinful Spoils"
+    ],
+    "question": "What is the best first decision?",
+    "choices": [
+      "Normal Summon Snake-Eye Ash and evaluate its effect line.",
+      "Spend Forbidden Droplet immediately without a target or threat.",
+      "Activate Nibiru as an opening engine play.",
+      "Set everything and pass."
+    ],
+    "answer": 0,
+    "explanation": "Ash is the apparent Snake-Eye starter here. Preserve defensive cards for a meaningful threat. The exact search and follow-up depend on current card text and remaining Deck contents."
+  },
+  {
+    "id": "s2",
+    "level": 1,
+    "title": "Skill timing: Eyes of Sovereign Defiance",
+    "type": "Skill decision",
+    "position": "Main Phase \u00b7 hand contains Snake-Eye Ash and WANTED",
+    "hand": [
+      "Snake-Eye Ash",
+      "WANTED: Seeker of the Sinful Spoils",
+      "Divine Temple of the Snake-Eye",
+      "Droll & Lock Bird",
+      "Forbidden Droplet"
+    ],
+    "question": "Which statement correctly describes Skill effect 2?",
+    "choices": [
+      "Reveal a Level 1 Snake-Eye or Diabellstar the Black Witch; add up to 2 eligible Sinful Spoils Spell/Trap cards and/or Divine Temple.",
+      "Use it repeatedly while eligible cards remain.",
+      "Add any FIRE monster from Deck.",
+      "Special Summon a Snake-Eye monster from Deck."
+    ],
+    "answer": 0,
+    "explanation": "The supplied Skill text specifies the reveal and a restricted add pool. Effect 2 is once per Duel."
+  },
+  {
+    "id": "s3",
+    "level": 2,
+    "title": "Droll resolves: what lines remain?",
+    "type": "Hand-trap adaptation",
+    "position": "Your Deck-to-hand addition resolved; opponent activates Droll & Lock Bird",
+    "hand": [
+      "Snake-Eyes Poplar",
+      "Snake-Eye Birch",
+      "Forbidden Droplet",
+      "Droll & Lock Bird"
+    ],
+    "question": "What is the correct adjustment?",
+    "choices": [
+      "Stop all actions because Droll negates every monster effect.",
+      "Continue evaluating effects that do not add cards from Main Deck to hand; avoid further additions this turn.",
+      "Assume Droll retroactively negates the completed search.",
+      "Use Skill effect 2 again to search around Droll."
+    ],
+    "answer": 1,
+    "explanation": "Droll restricts adding cards from Main Deck to hand after it resolves. It does not blanket-negate monster effects or prohibit all Special Summons. The Skill add effect is once per Duel and is not a way around Droll."
+  },
+  {
+    "id": "s4",
+    "level": 2,
+    "title": "Respect the fifth summon",
+    "type": "Summon-count awareness",
+    "position": "Four Normal/Special Summons have occurred; opponent may hold Nibiru",
+    "hand": [
+      "Snake-Eye Birch",
+      "Snake-Eyes Flamberge Dragon",
+      "Forbidden Droplet",
+      "Droll & Lock Bird"
+    ],
+    "question": "What should you do before the next summon?",
+    "choices": [
+      "Ignore the count; Nibiru only works after a Link Summon.",
+      "Track the count and evaluate whether to establish a safer position or accept the Nibiru risk.",
+      "Assume Droplet automatically prevents Nibiru.",
+      "Use Droll to negate Nibiru."
+    ],
+    "answer": 1,
+    "explanation": "Nibiru checks for five or more Normal/Special Summons that turn, subject to its other conditions. The next summon may open the response window."
+  },
+  {
+    "id": "s5",
+    "level": 3,
+    "title": "Destruction is not negation",
+    "type": "Rules distinction",
+    "position": "Opponent activates Ghost Ogre in response to an on-field card effect",
+    "hand": [
+      "Snake-Eyes Poplar",
+      "Snake-Eye Oak",
+      "Forbidden Droplet",
+      "Droll & Lock Bird"
+    ],
+    "question": "What distinction must you evaluate?",
+    "choices": [
+      "The activated effect is always negated because the card was destroyed.",
+      "Destruction and negation differ; determine whether the activated effect can still resolve after its source leaves the field.",
+      "Ghost Ogre negates every card in the same column.",
+      "The chain automatically ends."
+    ],
+    "answer": 1,
+    "explanation": "Ghost Ogre destroys but does not inherently negate. Whether the effect resolves depends on the exact card text and source-location requirements."
+  },
+  {
+    "id": "s6",
+    "level": 3,
+    "title": "Skill effect 3: opponent controls a monster",
+    "type": "Skill timing and setup",
+    "position": "Only opponent controls a monster; Deck contains Silvera and WANTED",
+    "hand": [
+      "Snake-Eye Birch",
+      "Forbidden Droplet",
+      "Droll & Lock Bird"
+    ],
+    "question": "What does Skill effect 3 do?",
+    "choices": [
+      "Send Silvera from Deck to GY and Set WANTED from Deck; WANTED can be activated that same turn.",
+      "Add Silvera and WANTED to hand.",
+      "Special Summon Silvera and WANTED.",
+      "It requires both players to control monsters."
+    ],
+    "answer": 0,
+    "explanation": "The supplied condition is that only the opponent controls a monster. Send Silvera, Set WANTED, and the Skill effect is once per Duel."
+  },
+  {
+    "id": "s7",
+    "level": 4,
+    "title": "Replay study: stop the Dragoon resource",
+    "type": "Replay-derived tactical decision",
+    "position": "Opponent Dark Magician line; they are building toward a Fusion play",
+    "hand": [
+      "Snake-Eye interaction available",
+      "Poplar line available",
+      "Knightmare Phoenix in Extra Deck"
+    ],
+    "question": "According to the supplied duel log, why was Snake-Eye removal used at this point?",
+    "choices": [
+      "To remove the Dark Magician resource needed for the Dragoon line.",
+      "To destroy all opponent backrow.",
+      "To prevent every future Fusion Summon for the Duel.",
+      "To trigger Nibiru."
+    ],
+    "answer": 0,
+    "explanation": "The supplied log says removal targeted the Dark Magician resource so the opponent could not use it for the Dragoon line. The opponent later rebuilt through Secrets of Dark Magic, so this is a timing lesson, not a guaranteed lock."
+  },
+  {
+    "id": "s8",
+    "level": 4,
+    "title": "Going second: choose backrow answer carefully",
+    "type": "Going-second resource management",
+    "position": "Opponent has set backrow; you have multiple possible answers",
+    "hand": [
+      "Hey, Trunade!",
+      "Spiritualism",
+      "Forbidden Droplet",
+      "Snake-Eye Ash"
+    ],
+    "question": "What is the best approach before committing backrow removal?",
+    "choices": [
+      "Always activate Hey, Trunade! first.",
+      "Identify which set cards threaten your line, compare the exact effects and restrictions of your answers, then sequence.",
+      "Use every answer immediately.",
+      "Assume all set cards are traps and returnable to hand."
+    ],
+    "answer": 1,
+    "explanation": "There is no universal first-action rule. Evaluate likely threats, your hand, and the exact text of each available answer."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Droll & Lock Bird",
+    "category": "Hand Trap",
+    "interaction": "After it resolves, neither player can add cards from the Main Deck to the hand for the rest of the turn. It does not negate all effects or prohibit all summons.",
+    "training_focus": "Continue only with lines that do not require another Deck-to-hand addition."
+  },
+  {
+    "name": "Ash Blossom & Joyous Spring",
+    "category": "Hand Trap",
+    "interaction": "Can respond to effects that include adding from Deck to hand, Special Summoning from Deck, or sending from Deck to GY; it negates that effect.",
+    "training_focus": "Identify which engine effect is worth protecting."
+  },
+  {
+    "name": "Effect Veiler",
+    "category": "Hand Trap",
+    "interaction": "Targets an opponent face-up Effect Monster and negates its effects until end of turn, subject to its conditions.",
+    "training_focus": "Choose a line not dependent on one vulnerable monster effect."
+  },
+  {
+    "name": "Ghost Ogre & Snow Rabbit",
+    "category": "Hand Trap",
+    "interaction": "Can destroy an on-field card whose effect activates. Destruction is not itself negation.",
+    "training_focus": "Check whether the activated effect still resolves."
+  },
+  {
+    "name": "Nibiru, the Primal Being",
+    "category": "Hand Trap",
+    "interaction": "Can activate after five or more Normal/Special Summons that turn, if its other conditions are met.",
+    "training_focus": "Track summons and decide whether to extend into the risk. In user deck \u00d72"
+  },
+  {
+    "name": "D.D. Crow",
+    "category": "Hand Trap",
+    "interaction": "Targets a card in a Graveyard and banishes it.",
+    "training_focus": "Protect a critical GY target or use a route that does not depend on it."
+  },
+  {
+    "name": "Ghost Belle & Haunted Mansion",
+    "category": "Hand Trap",
+    "interaction": "Can respond to applicable effects involving adding from GY, Special Summoning from GY, or banishing from GY.",
+    "training_focus": "Identify the exact GY interaction."
+  },
+  {
+    "name": "Infinite Impermanence",
+    "category": "Normal Trap",
+    "interaction": "Targets a face-up Effect Monster and negates its effects for the turn. A Set copy has an additional column interaction.",
+    "training_focus": "Consider column placement and which monster effect matters."
+  },
+  {
+    "name": "Compulsory Evacuation Device",
+    "category": "Normal Trap",
+    "interaction": "Targets a monster on the field and returns it to the hand.",
+    "training_focus": "Removal is not negation; check chain resolution."
+  },
+  {
+    "name": "Torrential Tribute",
+    "category": "Normal Trap",
+    "interaction": "When a monster is Summoned, can destroy all monsters on the field.",
+    "training_focus": "Sequence bodies and plan recovery."
+  },
+  {
+    "name": "Book of Moon",
+    "category": "Quick-Play Spell",
+    "interaction": "Changes a targeted face-up monster to face-down Defense Position.",
+    "training_focus": "Position change is not effect negation."
+  },
+  {
+    "name": "Forbidden Droplet",
+    "category": "Quick-Play Spell",
+    "interaction": "Sends cards from hand/field to GY as cost, then negates targeted opposing monsters and reduces ATK; responses are restricted by its text.",
+    "training_focus": "Understand costs, chain restrictions, and resource trade-offs. In user deck \u00d72"
+  },
+  {
+    "name": "Cosmic Cyclone",
+    "category": "Quick-Play Spell",
+    "interaction": "Pays LP to target and banish a Spell/Trap on the field.",
+    "training_focus": "Choose the backrow target and timing."
+  },
+  {
+    "name": "Mystical Space Typhoon",
+    "category": "Quick-Play Spell",
+    "interaction": "Targets and destroys a Spell/Trap; destruction does not necessarily negate its effect.",
+    "training_focus": "Distinguish removal from negation."
+  }
+]

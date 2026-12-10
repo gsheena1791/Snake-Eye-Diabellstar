@@ -1,0 +1,168 @@
+{
+  "format": "Yu-Gi-Oh! Duel Links",
+  "skill": {
+    "name": "Eyes of Sovereign Defiance",
+    "limits": {
+      "effect_2": "Once per Duel",
+      "effect_3": "Once per Duel"
+    },
+    "effects": [
+      {
+        "number": 1,
+        "text": "Any effect damage your cards would inflict to your opponent becomes 0. During your Main Phase, you cannot Normal or Special Summon monsters, except FIRE monsters and \u201cDiabellstar the Black Witch\u201d (excluding Special Summons from the Extra Deck).",
+        "timing": "Continuous / Main Phase"
+      },
+      {
+        "number": 2,
+        "text": "Reveal 1 Level 1 \u201cSnake-Eye\u201d monster or 1 \u201cDiabellstar the Black Witch\u201d in your hand. Add up to 2 cards from your Deck to your hand, choosing from \u201cSinful Spoils\u201d Spell/Trap cards and \u201cDivine Temple of the Snake-Eye\u201d.",
+        "timing": "Reveal from hand"
+      },
+      {
+        "number": 3,
+        "text": "If only your opponent controls a monster, send 1 \u201cSinful Spoils of Betrayal - Silvera\u201d from your Deck to the GY, and Set 1 \u201cWANTED: Seeker of the Sinful Spoils\u201d from your Deck. It can be activated the same turn.",
+        "timing": "Only opponent controls a monster"
+      }
+    ]
+  },
+  "main_deck": {
+    "target_count": 30,
+    "cards": [
+      {
+        "name": "Snake-Eye Ash",
+        "quantity": 2,
+        "type": "Monster"
+      },
+      {
+        "name": "Snake-Eye Oak",
+        "quantity": 1,
+        "type": "Monster"
+      },
+      {
+        "name": "Snake-Eyes Poplar",
+        "quantity": 2,
+        "type": "Monster"
+      },
+      {
+        "name": "Snake-Eye Birch",
+        "quantity": 2,
+        "type": "Monster"
+      },
+      {
+        "name": "Snake-Eyes Flamberge Dragon",
+        "quantity": 2,
+        "type": "Monster"
+      },
+      {
+        "name": "Diabellstar the Black Witch",
+        "quantity": 2,
+        "type": "Monster"
+      },
+      {
+        "name": "Snake-Eyes Diabellstar",
+        "quantity": 1,
+        "type": "Monster"
+      },
+      {
+        "name": "Nibiru the Primal Being",
+        "quantity": 2,
+        "type": "Monster"
+      },
+      {
+        "name": "Kurikara Divincarnate",
+        "quantity": 1,
+        "type": "Monster"
+      },
+      {
+        "name": "Droll & Lock Bird",
+        "quantity": 2,
+        "type": "Monster"
+      },
+      {
+        "name": "WANTED: Seeker of the Sinful Spoils",
+        "quantity": 2,
+        "type": "Spell"
+      },
+      {
+        "name": "Forbidden Droplet",
+        "quantity": 2,
+        "type": "Spell"
+      },
+      {
+        "name": "Hey, Trunade!",
+        "quantity": 1,
+        "type": "Spell"
+      },
+      {
+        "name": "Spiritualism",
+        "quantity": 2,
+        "type": "Spell"
+      },
+      {
+        "name": "Dramatic Snake-Eye Chase",
+        "quantity": 1,
+        "type": "Spell"
+      },
+      {
+        "name": "Divine Temple of the Snake-Eye",
+        "quantity": 1,
+        "type": "Spell"
+      },
+      {
+        "name": "Original Sinful Spoils - Snake-Eye",
+        "quantity": 2,
+        "type": "Spell"
+      },
+      {
+        "name": "Sinful Spoils of Subversion - Snake-Eye",
+        "quantity": 1,
+        "type": "Spell"
+      },
+      {
+        "name": "Sinful Spoils of Betrayal - Silvera",
+        "quantity": 1,
+        "type": "Trap"
+      }
+    ]
+  },
+  "extra_deck": {
+    "target_count": 9,
+    "cards": [
+      {
+        "name": "Number 68: Sanaphond the Sky Prison",
+        "quantity": 1
+      },
+      {
+        "name": "Amphibious Swarmship Amblowhale",
+        "quantity": 1
+      },
+      {
+        "name": "S:P Little Knight",
+        "quantity": 1
+      },
+      {
+        "name": "Linkuriboh",
+        "quantity": 1
+      },
+      {
+        "name": "Underworld Goddess of the Closed World",
+        "quantity": 1
+      },
+      {
+        "name": "Worldsea Dragon Zealantis",
+        "quantity": 1
+      },
+      {
+        "name": "Promethean Princess Bestower of Flames",
+        "quantity": 1
+      },
+      {
+        "name": "I:P Masquerena",
+        "quantity": 1
+      },
+      {
+        "name": "Knightmare Phoenix",
+        "quantity": 1
+      }
+    ]
+  }
+}
