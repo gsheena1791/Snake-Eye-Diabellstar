@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Snake-Eye Duel Trainer</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#1a2a42;--line:#2d4260;--text:#edf4ff;--muted:#9fb2cc;--gold:#f5c451;--cyan:#54d5e8;--green:#61d69a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172b45 0,#0b1220 48%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100vw - 1120px)/2));border-bottom:1px solid var(--line);background:#0b1424dd;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f5c451,#d87831);display:grid;place-items:center;color:#142033;font-weight:900;font-size:20px}
+h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:10px;cursor:pointer}.tab.active{background:#263a55;color:white;border-color:#5d789b}
+main{max-width:1120px;margin:24px auto;padding:0 18px 60px}.hero{background:linear-gradient(120deg,#1b304b,#142238);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:space-between;gap:20px;align-items:center}.hero h2{margin:0 0 6px;font-size:25px}.hero p{margin:0;color:var(--muted);max-width:680px}.pill{display:inline-block;border:1px solid #7c6634;color:#ffdc83;background:#4b3b1c55;padding:5px 9px;border-radius:999px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.card h3{margin:0 0 7px}.card p{margin:0;color:var(--muted)}.metric{font-size:25px;font-weight:750;color:var(--gold)}
+.section{display:none}.section.active{display:block}.section h2{margin:22px 0 12px}.muted{color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+button,.button{border:1px solid #4b6688;background:#29415f;color:white;border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit}.primary{background:linear-gradient(120deg,#dba83d,#b87525);border-color:#e9bd58;color:#172033;font-weight:750}.ghost{background:transparent}.choice{display:block;width:100%;text-align:left;margin:9px 0;background:#182941;border-color:#344c6b}.choice:hover{border-color:var(--cyan)}.choice.selected{border-color:var(--gold);background:#3a321f}.feedback{margin-top:14px;padding:15px;border-radius:12px;background:#172b3d;border:1px solid var(--line)}.good{border-color:#398b68}.bad{border-color:#a94d55}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select,textarea{width:100%;background:#0d1828;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}textarea{min-height:120px;resize:vertical}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tag{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:3px 7px;color:var(--muted)}.list{display:flex;gap:7px;flex-wrap:wrap}.list span{background:#20334d;border:1px solid #38516e;border-radius:8px;padding:5px 8px;font-size:13px}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#3c321c44;color:#e8d9b4;border-radius:0 9px 9px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:30px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.hero{display:block}.hero .pill{margin-top:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">SE</div><div><h1>Snake-Eye Duel Trainer</h1><div class="sub">Independent build · Duel Links · Eyes of Sovereign Defiance</div></div></div>
+ <nav>
+  <button class="tab active" data-tab="home">Dashboard</button>
+  <button class="tab" data-tab="puzzles">Training puzzles</button>
+  <button class="tab" data-tab="disruptions">Disruption lab</button>
+  <button class="tab" data-tab="deck">Deck & settings</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="section active">
+ <div class="hero"><div><span class="pill">NEW PROJECT · GITHUB PAGES READY</span><h2>Think in lines, not memorized combos.</h2><p>Practice Snake-Eye openings, opponent interruptions, recovery routes, and resource decisions one choice at a time.</p></div><div class="pill">Skill: Eyes of Sovereign Defiance</div></div>
+ <div class="grid">
+  <div class="card"><div class="metric" id="completed">0</div><h3>Puzzles completed</h3><p>Your progress is stored in this browser.</p></div>
+  <div class="card"><div class="metric" id="accuracy">—</div><h3>Decision accuracy</h3><p>Correct first choices across attempted puzzles.</p></div>
+  <div class="card"><div class="metric">4</div><h3>Training tracks</h3><p>Openings · Combo lines · Disruptions · Recovery.</p></div>
+ </div>
+ <h2>Start training</h2><div class="grid">
+  <div class="card"><h3>Opening-hand puzzles</h3><p>Find the best starter and preserve extenders.</p><button class="primary" onclick="showTab('puzzles')">Start puzzles</button></div>
+  <div class="card"><h3>Disruption lab</h3><p>Practice against hand traps, traps, and Quick-Play Spells.</p><button onclick="showTab('disruptions')">Enter lab</button></div>
+  <div class="card"><h3>Deck configuration</h3><p>Set your deck list and opponent card pool for later scenario expansion.</p><button onclick="showTab('deck')">Configure</button></div>
+ </div>
+ <p class="notice" style="margin-top:18px">This first build is a standalone training shell with example decision puzzles. It does not yet simulate the Duel Links rules engine or claim that every suggested card is currently legal. The exact submitted deck list and card rulings will be loaded into the next data pass.</p>
+</section>
+
+<section id="puzzles" class="section">
+ <div class="row between"><div><h2>Training puzzles</h2><div class="muted">Choose a line, submit it, then review the reasoning.</div></div><span class="tag" id="puzzle-count">Puzzle 1 of 3</span></div>
+ <div class="panel" id="puzzle-card"></div>
+ <div class="row between" style="margin-top:12px"><button class="ghost" onclick="prevPuzzle()">← Previous</button><button class="primary" onclick="nextPuzzle()">Next puzzle →</button></div>
+</section>
+
+<section id="disruptions" class="section">
+ <h2>Disruption lab</h2><p class="muted">Select an interruption to study its rules interaction and the decision it asks you to make. These are learning modules, not claims about current tournament frequency.</p>
+ <div class="split">
+  <div class="panel"><label for="disruption-select">Opponent interruption</label><select id="disruption-select" onchange="renderDisruption()"></select><div id="disruption-info"></div></div>
+  <div class="panel"><h3>Decision checklist</h3><ol><li>What exact effect or resource is being targeted?</li><li>Does the response negate, destroy, banish, bounce, or restrict?</li><li>Can you chain an effect, or is the response window already closed?</li><li>Which follow-up remains if the first line is stopped?</li><li>Is a smaller board better than spending every resource?</li></ol></div>
+ </div>
+ <h3>Interruption families</h3><div class="list"><span>Hand traps</span><span>Normal traps</span><span>Continuous traps</span><span>Quick-Play Spells</span><span>Board breakers</span></div>
+</section>
+
+<section id="deck" class="section">
+ <h2>Deck & settings</h2>
+ <div class="notice">Your submitted 30-card Main Deck and 9-card Extra Deck remain the reference list. The image is not sufficiently readable to transcribe every card with confidence, so this build deliberately avoids inventing missing card counts.</div>
+ <div class="split" style="margin-top:14px">
+  <div class="panel"><h3>Skill</h3><label>Selected Skill</label><input value="Eyes of Sovereign Defiance" readonly><label>Main Deck (one card per line, include counts as “3x Card Name”)</label><textarea id="main-deck" placeholder="Paste your 30-card Main Deck here..."></textarea><label>Extra Deck (one card per line)</label><textarea id="extra-deck" placeholder="Paste your 9-card Extra Deck here..."></textarea><button class="primary" onclick="saveDeck()">Save deck locally</button><div id="save-status" class="muted"></div></div>
+  <div class="panel"><h3>Opponent card pool</h3><p class="muted">The trainer can build branches around these commonly encountered interaction types. Enable only cards you want included in practice.</p><div id="pool-checks"></div><button onclick="savePool()">Save opponent pool</button><div id="pool-status" class="muted"></div></div>
+ </div>
+</section>
+</main>
+<footer>Independent fan-made study tool. Not affiliated with KONAMI. Card legality and effects must be checked against the current Duel Links client and official list.</footer>
+<script>
+const puzzles=[
+ {title:"Opening: identify the starter",mode:"Opening hand",turn:"Going first · empty field · five-card hand",hand:["Snake-Eye Ash","Forbidden Droplet","Nibiru, the Primal Being","Unknown card ×2"],prompt:"What is the best first action when no opponent interruption has been shown?",choices:["Normal Summon Snake-Eye Ash and use its effect.","Activate Forbidden Droplet immediately.","Set every card and pass.","Use Nibiru as your opening play."],answer:0,why:"Ash is the apparent engine starter in this example. Do not spend a defensive Quick-Play Spell without a reason, and do not treat a hand trap as an opening engine play. The exact follow-up depends on the cards remaining in your deck and the current Skill text.",lesson:"Chess analogy: recognize the forcing move, but calculate what it actually enables before committing."},
+ {title:"Search restriction: adapt after Droll",mode:"Hand-trap response",turn:"Your search has resolved; opponent chains Droll & Lock Bird",hand:["Snake-Eye Ash","Snake-Eye Poplar","Other extenders"],prompt:"Droll has resolved. Which principle should guide your next decision?",choices:["Stop all actions; Droll prevents every kind of effect.","Continue only with lines that do not require another Deck-to-hand addition, checking each effect's exact text.","Activate every search anyway because Droll only affects the opponent.","Assume Droll negated the Ash effect retroactively."],answer:1,why:"Droll restricts adding cards from the Main Deck to either player's hand for the rest of the turn after it resolves. It does not blanket-negate monster effects, Special Summons, or all Deck interactions. Check each remaining effect for whether it adds to hand.",lesson:"Chess analogy: after a defensive move, reassess the position; do not abandon every active plan."},
+ {title:"Protect the engine or conserve resources?",mode:"Opponent interaction",turn:"Opponent has a face-up monster-effect negate available",hand:["Snake-Eye Ash","WANTED: Seeker of Sinful Spoils","Forbidden Droplet","Two other cards"],prompt:"What is the correct strategic question before choosing your next activation?",choices:["Which activation is guaranteed to bait the negate?","Which effect is most important to resolve, what response windows exist, and what cost can I afford to pay?","Can I chain Droplet to any card at any time?","Should I always lead with the most powerful-looking card?"],answer:1,why:"There is no universally correct bait sequence. It depends on the opponent's actual response, chain timing, card text, available discard/tribute costs, and the rest of your hand. Droplet cannot be activated at arbitrary times; its activation conditions and chain rules matter.",lesson:"Chess analogy: calculate the opponent's best reply, not just your own best-looking move."}
+];
+const disruptions=[
+ ["Droll & Lock Bird","Hand trap","After its activation resolves, neither player can add cards from the Main Deck to the hand for the rest of the turn. It does not negate effects or prohibit all summons. Practice identifying which remaining lines do not add to hand."],
+ ["Ash Blossom & Joyous Spring","Hand trap","Can be chained when an effect includes an applicable action such as adding from Deck to hand, Special Summoning from Deck, or sending from Deck to GY. It negates that effect; it does not automatically negate every search-like effect."],
+ ["Effect Veiler","Hand trap","Targets an opponent's face-up Effect Monster and negates its effects until the end of the turn, subject to its activation timing and conditions. Practice identifying which monster effect is essential."],
+ ["Ghost Ogre & Snow Rabbit","Hand trap","When an on-field monster or Spell/Trap activates its effect, it can destroy that card if it is still on the field. Destruction is not the same as negation; the activated effect may still resolve."],
+ ["Nibiru, the Primal Being","Hand trap","Can activate after five or more Normal/Special Summons have occurred that turn, subject to its conditions. Track summon count and plan for the possibility before extending."],
+ ["D.D. Crow","Hand trap","Quick Effect that targets a card in a Graveyard and banishes it. Practice protecting a key GY target or choosing a line that does not depend on it."],
+ ["Ghost Belle & Haunted Mansion","Hand trap","Can respond to effects that include adding from GY, Special Summoning from GY, or banishing from GY. Identify the exact GY interaction being attempted."],
+ ["Infinite Impermanence","Normal Trap","Targets an opponent's face-up Effect Monster and negates its effects for the turn. If set, it has additional column-related interaction when it resolves; check the actual field layout."],
+ ["Book of Moon","Quick-Play Spell","Targets a face-up monster and changes it to face-down Defense Position. This can interrupt some face-up monster lines, but does not negate an effect already activated."],
+ ["Forbidden Droplet","Quick-Play Spell","Sends cards from hand/field to the GY as cost, then applies effect negation and ATK reduction to targeted opposing monsters. Spell/Trap chain responses are restricted by its text."],
+ ["Compulsory Evacuation Device","Normal Trap","Targets a monster on the field and returns it to the hand. It removes the body without negating an already activated effect."],
+ ["Torrential Tribute","Normal Trap","Can be activated when a monster is Summoned and destroys all monsters on the field. Practice sequencing, chain responses, and whether your line can recover from board destruction."]
+];
+let puzzleIndex=0, attempts=JSON.parse(localStorage.getItem("se_attempts")||"[]"), selected=-1;
+function showTab(id){document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="puzzles")renderPuzzle()}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function renderPuzzle(){const p=puzzles[puzzleIndex];selected=-1;document.getElementById("puzzle-count").textContent=`Puzzle ${puzzleIndex+1} of ${puzzles.length}`;document.getElementById("puzzle-card").innerHTML=`<span class="tag">${p.mode}</span><h2>${p.title}</h2><p class="muted">${p.turn}</p><h3>Known hand / position</h3><div class="list">${p.hand.map(x=>`<span>${x}</span>`).join("")}</div><h3 style="margin-top:20px">${p.prompt}</h3><div id="choices">${p.choices.map((c,i)=>`<button class="choice" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${c}</button>`).join("")}</div><div id="feedback"></div>`}
+function choose(i){if(document.getElementById("feedback").innerHTML)return;selected=i;const p=puzzles[puzzleIndex],ok=i===p.answer;document.querySelectorAll(".choice")[i].classList.add("selected");attempts.push({id:puzzleIndex,correct:ok});localStorage.setItem("se_attempts",JSON.stringify(attempts));document.getElementById("feedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}"><strong>${ok?"Correct strategic principle":"Not the best choice"}</strong><p>${p.why}</p><p><strong>Training takeaway:</strong> ${p.lesson}</p><p class="muted">This is a rules-and-reasoning exercise, not a complete automated replay simulation.</p></div>`;updateStats()}
+function nextPuzzle(){puzzleIndex=(puzzleIndex+1)%puzzles.length;renderPuzzle()}function prevPuzzle(){puzzleIndex=(puzzleIndex+puzzles.length-1)%puzzles.length;renderPuzzle()}
+function renderDisruption(){const d=disruptions[+document.getElementById("disruption-select").value];document.getElementById("disruption-info").innerHTML=`<span class="tag">${d[1]}</span><h3>${d[0]}</h3><p>${d[2]}</p><div class="notice">Practice prompt: identify the exact thing this card changes. Does it negate, destroy, banish, return, change position, or restrict an action?</div>`}
+function saveDeck(){localStorage.setItem("se_main",document.getElementById("main-deck").value);localStorage.setItem("se_extra",document.getElementById("extra-deck").value);document.getElementById("save-status").textContent="Deck notes saved in this browser."}
+function savePool(){const vals=[...document.querySelectorAll("#pool-checks input:checked")].map(x=>x.value);localStorage.setItem("se_pool",JSON.stringify(vals));document.getElementById("pool-status").textContent=`Saved ${vals.length} opponent cards.`}
+function updateStats(){document.getElementById("completed").textContent=attempts.length;document.getElementById("accuracy").textContent=attempts.length?Math.round(attempts.filter(x=>x.correct).length/attempts.length*100)+"%":"—"}
+document.getElementById("disruption-select").innerHTML=disruptions.map((d,i)=>`<option value="${i}">${d[0]} · ${d[1]}</option>`).join("");renderDisruption();
+document.getElementById("pool-checks").innerHTML=disruptions.map((d,i)=>`<label><input type="checkbox" value="${d[0]}" style="width:auto;margin-right:7px" checked> ${d[0]}</label>`).join("");
+document.getElementById("main-deck").value=localStorage.getItem("se_main")||"";document.getElementById("extra-deck").value=localStorage.getItem("se_extra")||"";
+const saved=JSON.parse(localStorage.getItem("se_pool")||"null");if(saved)document.querySelectorAll("#pool-checks input").forEach(x=>x.checked=saved.includes(x.value));
+updateStats();renderPuzzle();
+</script>
+</body></html>
